@@ -1,0 +1,66 @@
+<!--
+  CalendarAddressLookup_UI.html — paste this <script> block into
+  PavingSchedulerUI.html just before </body>.
+
+  Then add ONE line in each place the address box gets filled:
+    1. after the PDF parse result fills the address field
+    2. at the end of pickSavedJob(pfx)  (Repeat Job)
+  The line is:
+    fillAddressFromCalendar(ADDRESS_INPUT_ELEMENT, JOB_NAME, PDF_ADDRESS);
+  e.g. fillAddressFromCalendar(document.getElementById(pfx + 'Address'), j.jobName, j.address);
+  (Use the real address-input id for each tab: Paving, Milling, Patching.)
+-->
+<script>
+function fillAddressFromCalendar(input, jobName, pdfAddress) {
+  if (!input || !jobName) return;
+  var note = input.parentNode.querySelector('.cal-addr-note');
+  if (!note) {
+    note = document.createElement('div');
+    note.className = 'cal-addr-note';
+    note.style.cssText = 'font-size:12px;margin-top:4px;color:#555';
+    input.insertAdjacentElement('afterend', note);
+  }
+  note.textContent = 'Checking calendar for a prior address…';
+
+  google.script.run
+    .withSuccessHandler(function (r) {
+      if (!r) { note.textContent = ''; return; }
+      var old = input.value;
+      input.value = r.address;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+
+      note.innerHTML = '';
+      var msg = document.createElement('span');
+      msg.textContent = 'Address from calendar: ' + r.eventTitle + ' (' + r.eventDate + ')' +
+        (old && old.trim() !== r.address ? ' — PDF had: ' + old : '');
+      note.appendChild(msg);
+
+      if (r.ambiguous && r.others.length) {
+        note.style.color = '#b45309';
+        var warn = document.createElement('div');
+        warn.textContent = 'Same name at another site — check this is the right one:';
+        note.appendChild(warn);
+        r.others.forEach(function (o) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.style.cssText = 'display:block;margin:2px 0;font-size:12px;cursor:pointer';
+          b.textContent = 'Use ' + o.address + ' (' + o.eventTitle + ', ' + o.eventDate + ')';
+          b.onclick = function () {
+            input.value = o.address;
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+          };
+          note.appendChild(b);
+        });
+      } else {
+        note.style.color = '#15803d';
+      }
+    })
+    .withFailureHandler(function (e) {
+      note.style.color = '#b91c1c';
+      note.textContent = 'Calendar address lookup failed: ' + (e && e.message ? e.message : e);
+    })
+    .getCalendarAddress(jobName, pdfAddress || input.value || '');
+}
+</script>

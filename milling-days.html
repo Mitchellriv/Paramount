@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milling days by month</title>
+<meta name="claude:search" content="A colorful, kid-friendly chart of how many days a paving company used its milling machine each month in 2024, 2025 and 2026. Each day is one little block, so the months can be counted and compared. It has a cartoon milling machine on a dark asphalt road and big totals for each year.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8e7,#17181c);--card:light-dark(#ffffff,#22242a);--ink:light-dark(#1d1d1f,#f4f1e8);--soft:light-dark(#6b6559,#b4ae9f);--road:#26272b;--y24:#ff7a1a;--y25:#2f8cff;--y26:#ffc400;--line:light-dark(#efe6cf,#33363e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Fredoka,"Comic Sans MS",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--road);color:#fff}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 8px;font-weight:700}
+header p{margin:0;color:#d9d6cc;font-size:19px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+svg.mach{width:100%;height:auto;display:block}
+.totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.tot{border-radius:22px;padding:14px 12px;text-align:center;color:#1d1d1f}
+.tot b{display:block;font-size:clamp(40px,8vw,64px);line-height:1}
+.tot span{font-size:18px;font-weight:600}
+.tot small{display:block;font-size:14px}
+.key{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:18px;font-weight:600;margin:0 0 18px}
+.key i{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:-4px;margin-right:6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 6px}
+.lede{margin:0 0 18px;color:var(--soft)}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.m{background:var(--card);border-radius:22px;padding:14px 16px;border:2px solid var(--line)}
+.m h3{margin:0 0 8px;font-size:24px;display:flex;justify-content:space-between;align-items:baseline}
+.m h3 em{font-style:normal;font-size:14px;color:var(--soft);font-weight:400}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) 28px;align-items:center;gap:8px;margin:5px 0;font-weight:600}
+.row .yr{font-size:14px;color:var(--soft)}
+.row .n{text-align:right;font-size:18px}
+.blocks{display:flex;flex-wrap:wrap;gap:3px}
+.blocks i{width:14px;height:14px;border-radius:4px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.zero{font-size:14px;color:var(--soft);font-weight:400}
+.best{border-color:var(--y26);box-shadow:0 0 0 3px var(--y26)}
+.star{background:var(--y26);color:#1d1d1f;border-radius:99px;padding:1px 10px;font-size:13px;font-weight:600}
+footer{color:var(--soft);font-size:14px}
+footer p{max-width:70ch;margin:0 0 6px}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap hero">
+<div>
+<h1>Our milling machine worked 81 days in 2026!</h1>
+<p>That's the most ever. Every little block below is one day of milling.</p>
+<div class="totals">
+<div class="tot" style="background:var(--y24)"><span>2024</span><b>54</b><small>days</small></div>
+<div class="tot" style="background:var(--y25)"><span>2025</span><b>49</b><small>days</small></div>
+<div class="tot" style="background:var(--y26)"><span>2026</span><b>81</b><small>days</small></div>
+</div>
+</div>
+<svg class="mach" viewBox="0 0 520 300" role="img" aria-label="Cartoon milling machine grinding up an asphalt road and loading a dump truck">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ab4ff"/><stop offset="1" stop-color="#bfe4ff"/></linearGradient></defs>
+<rect x="0" y="0" width="520" height="230" rx="24" fill="url(#sky)"/>
+<circle cx="440" cy="60" r="30" fill="#ffd84a"/>
+<ellipse cx="120" cy="60" rx="46" ry="16" fill="#fff" opacity=".9"/><ellipse cx="150" cy="50" rx="30" ry="14" fill="#fff" opacity=".9"/>
+<rect x="0" y="222" width="520" height="78" fill="#3a3b40"/>
+<rect x="0" y="222" width="250" height="10" fill="#55575e"/>
+<g fill="#fff"><rect x="20" y="262" width="40" height="7" rx="3"/><rect x="100" y="262" width="40" height="7" rx="3"/><rect x="180" y="262" width="40" height="7" rx="3"/></g>
+<!-- dump truck -->
+<rect x="30" y="140" width="120" height="62" rx="6" fill="#2f8cff"/>
+<rect x="30" y="140" width="120" height="14" fill="#1f6fd1"/>
+<path d="M38 140 q22 -26 50 -12 q20 -18 54 8 z" fill="#4a4b50"/>
+<rect x="150" y="160" width="46" height="42" rx="8" fill="#2f8cff"/>
+<rect x="158" y="166" width="28" height="18" rx="4" fill="#d6efff"/>
+<circle cx="62" cy="208" r="17" fill="#1d1d1f"/><circle cx="62" cy="208" r="7" fill="#9a9a9a"/>
+<circle cx="170" cy="208" r="17" fill="#1d1d1f"/><circle cx="170" cy="208" r="7" fill="#9a9a9a"/>
+<!-- conveyor -->
+<polygon points="212,182 120,118 128,108 222,170" fill="#ff7a1a"/>
+<g fill="#4a4b50"><circle cx="140" cy="118" r="5"/><circle cx="160" cy="132" r="5"/><circle cx="180" cy="146" r="5"/></g>
+<!-- milling machine -->
+<rect x="210" y="150" width="230" height="56" rx="10" fill="#ffc400"/>
+<rect x="210" y="190" width="230" height="16" fill="#e0a800"/>
+<rect x="330" y="96" width="80" height="58" rx="8" fill="#ffc400"/>
+<rect x="340" y="104" width="60" height="30" rx="5" fill="#d6efff"/>
+<rect x="320" y="90" width="100" height="10" rx="4" fill="#1d1d1f"/>
+<circle cx="370" cy="122" r="9" fill="#f2c28b"/><rect x="361" y="110" width="18" height="6" rx="3" fill="#ff7a1a"/>
+<rect x="250" y="204" width="80" height="22" rx="6" fill="#1d1d1f"/>
+<rect x="360" y="204" width="80" height="22" rx="6" fill="#1d1d1f"/>
+<g fill="#55575e"><circle cx="262" cy="215" r="6"/><circle cx="290" cy="215" r="6"/><circle cx="318" cy="215" r="6"/><circle cx="372" cy="215" r="6"/><circle cx="400" cy="215" r="6"/><circle cx="428" cy="215" r="6"/></g>
+<text x="240" y="182" font-family="Fredoka,sans-serif" font-size="20" font-weight="700" fill="#1d1d1f">MILLER</text>
+<g fill="#6b6c72"><circle cx="230" cy="234" r="4"/><circle cx="242" cy="238" r="3"/><circle cx="222" cy="240" r="3"/></g>
+</svg>
+</div>
+</header>
+
+<main class="band">
+<div class="wrap">
+<h2>Count the blocks for each month</h2>
+<p class="lede">June 2026 was the busiest month of all: 12 days of milling.</p>
+<div class="key"><span><i style="background:var(--y24)"></i>2024</span><span><i style="background:var(--y25)"></i>2025</span><span><i style="background:var(--y26)"></i>2026</span></div>
+<div class="months" id="months"></div>
+</div>
+</main>
+
+<footer class="band">
+<div class="wrap">
+<p>Counted from the job calendar. A day counts once even if more than one job was milled that day. Multi-day jobs count weekdays only.</p>
+<p>December 2026 shows one job that's scheduled for Dec 21 and hasn't happened yet. Wildcat Run (Oct–Nov 2024) is booked for 9 days, but the cleanup crew's calendar shows 5.</p>
+</div>
+</footer>
+
+<script>
+{
+const N=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const D={2024:[1,2,1,0,3,2,6,7,10,9,11,2],2025:[3,5,6,1,5,4,3,5,1,7,6,3],2026:[4,4,4,4,6,12,10,8,10,9,9,1]};
+const C={2024:"var(--y24)",2025:"var(--y25)",2026:"var(--y26)"};
+const row=(y,i)=>{const n=D[y][i];const b=n?Array.from({length:n},()=>`<i style="background:${C[y]}"></i>`).join(''):'<span class="zero">none</span>';return `<div class="row"><span class="yr">${y}</span><span class="blocks">${b}</span><span class="n">${n}</span></div>`};
+document.getElementById('months').innerHTML=N.map((m,i)=>{const best=i===5;return `<div class="m${best?' best':''}"><h3>${m}${best?'<span class="star">Busiest!</span>':`<em>${D[2024][i]+D[2025][i]+D[2026][i]} days total</em>`}</h3>${[2024,2025,2026].map(y=>row(y,i)).join('')}</div>`}).join('');
+}
+</script>
+</body>
+</html>

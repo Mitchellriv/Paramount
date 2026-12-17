@@ -4,6 +4,8 @@ Paste everything below the line into Claude Code (or Claude Desktop / Cowork) on
 
 You're running a Claude sync audit for Mitch at Paramount Asphalt & Sealcoating. Goal: anything Claude-related that exists ONLY on this computer gets pushed up to the shared places (the Claude account and Google Drive), so every device (office PC, laptop, MacBook, phone) has the same skills, connectors and context.
 
+THE OFFICE PC IS THE MASTER. Mitch's rule: the way Claude works on the office desktop is how it should work everywhere. Its skills, rules and notes win any conflict. On the laptop and MacBook, report differences but treat the office version as correct. On the office PC, package everything so the other devices can match it.
+
 RULES
 - Do not delete, move or overwrite anything. This audit only reads, plus writes new files into the CLAUDE SYNC folder.
 - NEVER copy API keys, tokens, passwords or secrets into any report or zip. Redact them as [REDACTED].
@@ -29,7 +31,9 @@ Sort every skill from Step 1 into one of these groups:
 A) MISSING FROM ACCOUNT: the name isn't on the list above
 B) LOCAL COPY IS NEWER: the name is on the list, but the local copy was modified after 2026-12-01 or looks different/longer. Say what's different, if you can tell.
 C) SAME: already in the account and nothing new locally
-Known already: phasing-map, parking-site-map, lab-results, junk-email-scan, daily-junk-email-scan, daily-schedule-sheet-updater and paramount-daily-schedule are missing from the account. Confirm whether this machine has them, and whether its copy is newer than what's in Google Drive.
+On the OFFICE PC, for every account skill this machine also has a copy of, compare the local SKILL.md against what this session loads from the account. If the office copy differs, it goes in group B and gets zipped, because the office version replaces the account version.
+Already handled from the phone (zipped as exact copies of the Drive versions, dated Dec 10, Dec 9 and Oct 8): phasing-map, parking-site-map, lab-results. If this machine's copy of any of those is different or newer than those dates, put it in group B.
+Known missing from the account, older: junk-email-scan, daily-junk-email-scan, daily-schedule-sheet-updater and paramount-daily-schedule. Confirm whether this machine has them, and whether its copy is newer than what's in Google Drive.
 
 For every skill in groups A and B, also check whether it depends on this computer. Search its files for C:\, G:\, /Users/, ~/, computer://, Excel COM, PowerShell, local .py/.ps1 scripts, or local file paths. Mark each one either "PORTABLE (works from phone as-is)" or "LOCAL-DEPENDENT: <what it depends on>".
 
@@ -45,6 +49,14 @@ For each one, say whether it's (a) a claude.ai connector that already follows th
 
 STEP 5. Claude's memory / notes on this machine
 List memory files that aren't already in Google Drive: CLAUDE.md files (~/.claude/CLAUDE.md and in project folders), ~/.claude/projects/*/memory/, and any .auto-memory folder outside the Google Drive Cowork folder. Copy any that are missing from Drive into the upload (see Step 6), in a subfolder named memory__<hostname>.
+
+STEP 5B. OFFICE PC ONLY: export the office rules as a skill
+Build a skill named paramount-reference that carries this machine's CURRENT working knowledge to every device. Its sources are the live CLAUDE.md files and memory files on this PC, not the old Drive backup folder "instruction-files-before-trim-2026-10-08".
+- Copy rules, preferences, corrections and reference facts (people, vendors, plants, sheet/file IDs and paths, "always/never" rules, formats Mitch approved) as faithfully as possible. Don't invent, soften or "improve" any rule. Where two notes conflict, keep the newer one and mention the conflict in the report.
+- Group it by topic: People & roles, Vendors & plants, Key files & IDs, Scheduling, Pricing, Email & dispatch, Formatting & approval rules, Other.
+- Frontmatter description: "Paramount Asphalt & Sealcoating master reference: Mitch's standing rules, preferences, people, vendors, plants and key file IDs from the office PC. Use at the start of any Paramount task, and whenever a task depends on how Mitch wants things done."
+- Leave out passwords, API keys and tokens.
+- Zip it as paramount-reference__<hostname>.zip and include it in Step 6.
 
 STEP 6. Upload everything to Google Drive
 Target folder: Google Drive → GOOGLE DRIVE PARAMOUNT COWORK → CLAUDE SYNC
